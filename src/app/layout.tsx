@@ -1,51 +1,79 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { EB_Garamond, Inter } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Membership Audit — free UMC roll-cleanup and reporting tool",
+  title: "Membership audit — a free guide and worksheet for United Methodist churches",
   description:
-    "A free, self-service tool that helps United Methodist churches run their ¶231-required annual membership audit — roll cleanup per ¶228.2.b and reporting reconciliation. Everything stays in your browser.",
+    "How to run the annual membership audit the Book of Discipline already requires (¶231): what the roll should contain, which removal path applies to whom, and the correspondence to send. Free, with optional worksheets. Nothing leaves your browser.",
 };
+
+const navLinks = [
+  { href: "/guide", label: "The guide" },
+  { href: "/cleanup", label: "Roll cleanup" },
+  { href: "/reconcile", label: "Reconciliation" },
+];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${ebGaramond.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
-        <header className="border-b border-neutral-200 dark:border-neutral-800">
-          <nav className="max-w-4xl mx-auto flex items-center gap-6 px-4 py-3 text-sm">
-            <Link href="/" className="font-semibold">
-              Membership Audit
+      <body className="min-h-full flex flex-col">
+        <header className="border-b border-border-hair bg-ivory">
+          <nav className="max-w-3xl mx-auto flex flex-wrap items-baseline gap-x-6 gap-y-2 px-6 py-4">
+            <Link
+              href="/"
+              className="display text-xl no-underline"
+              style={{ color: "var(--fen)" }}
+            >
+              Membership audit
             </Link>
-            <Link href="/cleanup" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100">
-              Roll cleanup
-            </Link>
-            <Link href="/reconcile" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100">
-              Reporting reconciliation
-            </Link>
-            <span className="ml-auto text-xs text-neutral-400">Free — nothing leaves your browser</span>
+            <div className="flex gap-5 text-sm">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="no-underline hover:underline"
+                  style={{ color: "var(--fen-mist)" }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </nav>
         </header>
+
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-neutral-200 dark:border-neutral-800 mt-16">
-          <div className="max-w-4xl mx-auto px-4 py-6 text-xs text-neutral-400">
-            A free Wroot Labs tool. Not affiliated with the General Council on Finance and
-            Administration or your annual conference. Always verify Discipline citations
-            against your conference&apos;s official 2024 Book of Discipline.
+
+        <footer className="border-t border-border-hair mt-24 bg-ivory">
+          <div className="max-w-3xl mx-auto px-6 py-8 text-sm space-y-3">
+            <p style={{ color: "var(--fg-muted)" }}>
+              A free tool from{" "}
+              <a href="https://wrootlabs.com">Wroot Labs</a>. Nothing you enter is
+              transmitted or stored anywhere but your own browser.
+            </p>
+            <p className="text-xs" style={{ color: "var(--fg-quiet)" }}>
+              Citations refer to the 2020/2024 <em>Book of Discipline of The United
+              Methodist Church</em>, © The United Methodist Publishing House. This
+              site is not affiliated with the General Council on Finance and
+              Administration or with any annual conference, and nothing here is legal
+              advice. Verify against your conference&rsquo;s official copy before
+              taking a charge conference action.
+            </p>
           </div>
         </footer>
       </body>

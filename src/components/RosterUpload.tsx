@@ -21,17 +21,26 @@ export function RosterUpload({
   }
 
   return (
-    <div className="rounded-lg border border-neutral-300 dark:border-neutral-700 p-4 space-y-3">
-      <div className="flex items-center gap-3">
+    <div className="rounded-lg border border-border-hair bg-ivory p-5 space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 px-3 py-1.5 text-sm font-medium"
+          className="btn-primary px-4 py-2 text-sm"
         >
           Upload roster CSV
         </button>
+        <a
+          href="/roster-template.csv"
+          download
+          className="text-sm"
+        >
+          Download a blank template
+        </a>
         {fileName && (
-          <span className="text-sm text-neutral-500">{fileName}</span>
+          <span className="text-sm" style={{ color: "var(--fg-quiet)" }}>
+            {fileName}
+          </span>
         )}
         <input
           ref={inputRef}
@@ -44,15 +53,21 @@ export function RosterUpload({
           }}
         />
       </div>
-      <p className="text-xs text-neutral-500">
-        Any CSV export works — columns are matched by name (Name, Membership Type, Date of
-        Baptism, Transfer In Date, Removal Date, Removal Reason, etc.). Unrecognized
-        columns are listed below, not silently dropped.
+      <p className="text-sm" style={{ color: "var(--fg-muted)" }}>
+        The only column that has to be there is a name. Columns are matched by
+        heading, so most exports work without editing; anything unrecognized is
+        listed below rather than silently dropped. Nothing is uploaded — the file is
+        read in your browser.
       </p>
       {warnings.length > 0 && (
-        <div className="rounded-md bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-800 p-3 text-sm text-amber-900 dark:text-amber-200 max-h-48 overflow-y-auto">
-          <p className="font-medium mb-1">{warnings.length} note(s) on import:</p>
-          <ul className="list-disc list-inside space-y-0.5">
+        <div
+          className="rounded-md p-4 text-sm max-h-56 overflow-y-auto"
+          style={{ background: "var(--warn-bg)", color: "#6b4a1a" }}
+        >
+          <p className="font-semibold mb-1.5">
+            {warnings.length} note{warnings.length === 1 ? "" : "s"} on this import
+          </p>
+          <ul className="list-disc list-outside pl-5 space-y-1">
             {warnings.map((w, i) => (
               <li key={i}>{w}</li>
             ))}

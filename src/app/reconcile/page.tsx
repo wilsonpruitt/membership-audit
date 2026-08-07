@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo } from "react";
 import Papa from "papaparse";
 import { RosterUpload } from "@/components/RosterUpload";
@@ -35,50 +36,67 @@ export default function ReconcilePage() {
     const rows = [
       { Line: "Start of year", Count: result.startOfYearCount },
       { Line: "Received — transfers in", Count: result.received.transfersIn },
-      { Line: "Received — professed/confirmed", Count: result.received.professedOrBaptized },
+      {
+        Line: "Received — professed or confirmed",
+        Count: result.received.professedOrBaptized,
+      },
       { Line: "Received — restored", Count: result.received.restored },
       { Line: "Received — total", Count: result.received.total },
       { Line: "Removed — transfers out", Count: result.removed.transfersOut },
-      { Line: "Removed — by charge conference action", Count: result.removed.removedByAction },
+      {
+        Line: "Removed — by charge conference action",
+        Count: result.removed.removedByAction,
+      },
       { Line: "Removed — withdrawn", Count: result.removed.withdrawn },
       { Line: "Removed — deceased", Count: result.removed.deceased },
       { Line: "Removed — total", Count: result.removed.total },
-      { Line: "Expected end of year (start + received − removed)", Count: result.expectedEndOfYearCount },
+      {
+        Line: "Expected end of year (start + received − removed)",
+        Count: result.expectedEndOfYearCount,
+      },
       { Line: "Actual end of year (from roster)", Count: result.actualEndOfYearCount },
-      { Line: "Balances?", Count: result.balances ? "Yes" : `No — gap of ${result.gap}` },
+      {
+        Line: "Balances",
+        Count: result.balances ? "Yes" : `No — off by ${result.gap}`,
+      },
     ];
     downloadCsv("reconciliation-summary.csv", Papa.unparse(rows));
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Reporting reconciliation</h1>
-        <p className="text-sm text-neutral-500 mt-1">
-          ¶231 already requires this: &ldquo;the church council shall appoint a committee
-          to audit the membership record, submitting the report annually to the charge
-          conference.&rdquo; This is that committee&apos;s worksheet — it doesn&apos;t
-          file anything with the annual conference itself.
+    <div className="max-w-3xl mx-auto px-6 py-14 space-y-6">
+      <header className="space-y-3">
+        <p className="eyebrow">Worksheet</p>
+        <h1 className="display text-4xl">Reconciliation</h1>
+        <p className="prose-body" style={{ color: "var(--fg-muted)" }}>
+          ¶231 asks the church council to appoint a committee to audit the membership
+          record and report annually to the charge conference. This is that
+          committee&rsquo;s arithmetic: the count you began the year with, plus
+          everyone received, minus everyone removed, against the count you ended
+          with. Nothing here is filed with the annual conference for you.{" "}
+          <Link href="/guide#report">More on the annual report.</Link>
         </p>
-      </div>
+      </header>
 
       <RosterUpload onLoaded={setMembers} />
 
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap gap-5">
         <label className="flex flex-col gap-1 text-sm">
-          <span className="text-neutral-500">Audit year</span>
+          <span style={{ color: "var(--fg-muted)" }}>Audit year</span>
           <input
             type="number"
-            className="rounded-md border border-neutral-300 dark:border-neutral-700 bg-transparent px-2 py-1.5 w-32"
+            className="rounded-md border border-border-strong bg-parchment px-2.5 py-1.5 w-32"
             value={auditYear}
             onChange={(e) => setAuditYear(Number(e.target.value))}
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="text-neutral-500">Start-of-year professing member count</span>
+          <span style={{ color: "var(--fg-muted)" }}>
+            Professing members at the start of the year
+          </span>
           <input
             type="number"
-            className="rounded-md border border-neutral-300 dark:border-neutral-700 bg-transparent px-2 py-1.5 w-40"
+            className="rounded-md border border-border-strong bg-parchment px-2.5 py-1.5 w-44"
             value={startOfYearCount}
             onChange={(e) => setStartOfYearCount(Number(e.target.value))}
           />
@@ -87,39 +105,59 @@ export default function ReconcilePage() {
 
       {members.length > 0 && (
         <>
-          <div className="rounded-lg border border-neutral-300 dark:border-neutral-700 divide-y divide-neutral-200 dark:divide-neutral-800">
+          <div className="rounded-lg border border-border-hair bg-ivory overflow-hidden">
             <Row label="Start of year" value={result.startOfYearCount} />
-            <Row label="+ Transfers in" value={result.received.transfersIn} />
-            <Row label="+ Professed / confirmed" value={result.received.professedOrBaptized} />
-            <Row label="+ Restored" value={result.received.restored} />
-            <Row label="= Received, total" value={result.received.total} bold />
-            <Row label="− Transfers out" value={result.removed.transfersOut} />
-            <Row label="− Removed by charge conference action" value={result.removed.removedByAction} />
-            <Row label="− Withdrawn" value={result.removed.withdrawn} />
-            <Row label="− Deceased" value={result.removed.deceased} />
-            <Row label="= Removed, total" value={result.removed.total} bold />
-            <Row label="Expected end of year" value={result.expectedEndOfYearCount} bold />
-            <Row label="Actual end of year (from roster)" value={result.actualEndOfYearCount} bold />
+            <Row label="Transfers in" value={result.received.transfersIn} prefix="+" />
+            <Row
+              label="Professed or confirmed"
+              value={result.received.professedOrBaptized}
+              prefix="+"
+            />
+            <Row label="Restored" value={result.received.restored} prefix="+" />
+            <Row label="Received, total" value={result.received.total} bold />
+            <Row label="Transfers out" value={result.removed.transfersOut} prefix="−" />
+            <Row
+              label="Removed by charge conference action"
+              value={result.removed.removedByAction}
+              prefix="−"
+            />
+            <Row label="Withdrawn" value={result.removed.withdrawn} prefix="−" />
+            <Row label="Deceased" value={result.removed.deceased} prefix="−" />
+            <Row label="Removed, total" value={result.removed.total} bold />
+            <Row
+              label="Expected end of year"
+              value={result.expectedEndOfYearCount}
+              bold
+            />
+            <Row
+              label="Actual end of year, from the roster"
+              value={result.actualEndOfYearCount}
+              bold
+            />
             <div
-              className={`px-3 py-2 text-sm font-medium ${
-                result.balances
-                  ? "text-emerald-700 dark:text-emerald-400"
-                  : "text-red-700 dark:text-red-400"
-              }`}
+              className="px-4 py-3 text-sm font-medium border-t border-border-strong"
+              style={{
+                color: result.balances ? "var(--ok)" : "var(--danger)",
+                background: result.balances ? "var(--ok-bg)" : "var(--danger-bg)",
+              }}
             >
               {result.balances
-                ? "Balances."
-                : `Doesn't balance — gap of ${result.gap}. See flagged records below.`}
+                ? "The year balances."
+                : `Off by ${result.gap}. The records below are the likely reason.`}
             </div>
           </div>
 
           {result.incompleteRecords.length > 0 && (
-            <div className="rounded-md bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-800 p-3 text-sm">
-              <p className="font-medium text-amber-900 dark:text-amber-200 mb-1">
-                {result.incompleteRecords.length} record(s) missing a date or reason
-                required by ¶230.1:
+            <div
+              className="rounded-lg p-4 text-sm"
+              style={{ background: "var(--warn-bg)", color: "#6b4a1a" }}
+            >
+              <p className="font-semibold mb-1.5">
+                {result.incompleteRecords.length} record
+                {result.incompleteRecords.length === 1 ? "" : "s"} missing something
+                ¶230.1 requires
               </p>
-              <ul className="list-disc list-inside text-amber-900 dark:text-amber-200 space-y-0.5">
+              <ul className="list-disc list-outside pl-5 space-y-1">
                 {result.incompleteRecords.map(({ member, issue }, i) => (
                   <li key={i}>
                     {member.name} — {issue}
@@ -131,10 +169,10 @@ export default function ReconcilePage() {
 
           <button
             type="button"
-            className="text-sm rounded-md border border-neutral-300 dark:border-neutral-700 px-3 py-1.5"
+            className="btn-secondary text-sm px-4 py-2"
             onClick={exportSummary}
           >
-            Export reconciliation summary
+            Export this summary
           </button>
         </>
       )}
@@ -142,10 +180,32 @@ export default function ReconcilePage() {
   );
 }
 
-function Row({ label, value, bold }: { label: string; value: number | string; bold?: boolean }) {
+function Row({
+  label,
+  value,
+  bold,
+  prefix,
+}: {
+  label: string;
+  value: number | string;
+  bold?: boolean;
+  prefix?: string;
+}) {
   return (
-    <div className={`flex justify-between px-3 py-2 text-sm ${bold ? "font-medium" : ""}`}>
-      <span>{label}</span>
+    <div
+      className={`flex justify-between gap-4 px-4 py-2.5 text-sm border-t border-border-hair first:border-t-0 ${
+        bold ? "font-semibold" : ""
+      }`}
+      style={{ color: bold ? "var(--fen)" : "var(--fg-muted)" }}
+    >
+      <span>
+        {prefix && (
+          <span className="inline-block w-4" style={{ color: "var(--fg-quiet)" }}>
+            {prefix}
+          </span>
+        )}
+        {label}
+      </span>
       <span>{value}</span>
     </div>
   );

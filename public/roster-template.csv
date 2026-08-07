@@ -1,0 +1,3 @@
+Name,Membership Type,Date of Birth,Address,Date of Baptism,Date of Confirmation,Transfer In Date,Sending Church,Transfer Out Date,Receiving Church,Removal Date,Removal Reason,Restoration Date,Date of Death,Last Activity Date,Notes
+Jane Example,Professing,1958-03-12,"12 Elm Street, Springfield",1958-06-01,1970-04-05,,,,,,,,,2026-05-17,Only the Name column is required. Delete these two example rows before you use the file.
+John Example,Baptized,2014-09-30,"12 Elm Street, Springfield",2014-11-02,,,,,,,,,,,Baptized members are a separate roll and are not subject to the removal process.

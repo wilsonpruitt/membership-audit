@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ChurchInfoPanel } from "@/components/ChurchInfoPanel";
 import { RemovalTrackEditor } from "@/components/RemovalTrackEditor";
@@ -48,35 +49,57 @@ export default function CleanupPage() {
   const selectedMember = members.find((m) => m.id === selectedId) ?? null;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Roll cleanup</h1>
-        <p className="text-sm text-neutral-500 mt-1">
-          Encodes ¶228.2.b — professing members only. There is no removal procedure for
-          the baptized roll in this section of the Discipline, so baptized-only members
-          are excluded from review below by design, not by oversight.
+    <div className="max-w-5xl mx-auto px-6 py-14 space-y-6">
+      <header className="space-y-3 max-w-3xl">
+        <p className="eyebrow">Worksheet</p>
+        <h1 className="display text-4xl">Roll cleanup</h1>
+        <p className="prose-body" style={{ color: "var(--fg-muted)" }}>
+          This tracks the two-year process in ¶228.2.b for the names that actually
+          need it. Most names on an old roll do not — someone who has died, joined
+          another church, asked to transfer, or simply moved has a faster and more
+          appropriate path.{" "}
+          <Link href="/guide#the-paths">
+            Work through those first.
+          </Link>
         </p>
-      </div>
+        <p className="text-sm prose-body" style={{ color: "var(--fg-quiet)" }}>
+          Professing members only. ¶228.2.b&rsquo;s procedure is written for the
+          professing roll, and Section V gives no parallel process for baptized
+          members, so they are listed below but not offered for review.
+        </p>
+      </header>
 
       <ChurchInfoPanel info={churchInfo} onChange={setChurchInfo} />
-      <RosterUpload onLoaded={(m) => { setMembers(m); setTracks({}); setSelectedId(null); }} />
+      <RosterUpload
+        onLoaded={(m) => {
+          setMembers(m);
+          setTracks({});
+          setSelectedId(null);
+        }}
+      />
 
       {members.length > 0 && (
         <>
-          <div className="flex flex-wrap gap-4 text-sm text-neutral-500">
-            <span>{professingCount} professing member(s)</span>
-            <span>{baptizedCount} baptized-only member(s) — not eligible for removal review</span>
-            <span>{candidateCount} candidate(s) for review</span>
+          <div
+            className="flex flex-wrap gap-x-6 gap-y-1 text-sm"
+            style={{ color: "var(--fg-muted)" }}
+          >
+            <span>{professingCount} professing</span>
+            <span>{baptizedCount} baptized only, not subject to removal</span>
+            <span>{candidateCount} worth looking at</span>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-lg border border-neutral-300 dark:border-neutral-700 overflow-hidden">
+          <div className="grid lg:grid-cols-2 gap-6 items-start">
+            <div className="rounded-lg border border-border-hair bg-ivory overflow-hidden">
               <table className="w-full text-sm">
-                <thead className="bg-neutral-100 dark:bg-neutral-900 text-left">
-                  <tr>
-                    <th className="px-3 py-2">Name</th>
-                    <th className="px-3 py-2">Type</th>
-                    <th className="px-3 py-2">Status</th>
+                <thead>
+                  <tr
+                    className="text-left border-b border-border-strong"
+                    style={{ color: "var(--fen)" }}
+                  >
+                    <th className="px-4 py-2.5 font-semibold">Name</th>
+                    <th className="px-4 py-2.5 font-semibold">Roll</th>
+                    <th className="px-4 py-2.5 font-semibold">Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -87,22 +110,29 @@ export default function CleanupPage() {
                     return (
                       <tr
                         key={m.id}
-                        className={`border-t border-neutral-200 dark:border-neutral-800 ${
-                          eligible ? "cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900" : "opacity-50"
-                        } ${selectedId === m.id ? "bg-neutral-50 dark:bg-neutral-900" : ""}`}
+                        className={`border-t border-border-hair ${
+                          eligible ? "cursor-pointer" : ""
+                        }`}
+                        style={{
+                          background:
+                            selectedId === m.id ? "var(--bg-sunken)" : undefined,
+                          opacity: eligible ? 1 : 0.55,
+                        }}
                         onClick={() => eligible && setSelectedId(m.id)}
                       >
-                        <td className="px-3 py-2">{m.name}</td>
-                        <td className="px-3 py-2">{m.membershipType}</td>
-                        <td className="px-3 py-2 text-xs">
+                        <td className="px-4 py-2.5">{m.name}</td>
+                        <td className="px-4 py-2.5" style={{ color: "var(--fg-muted)" }}>
+                          {m.membershipType}
+                        </td>
+                        <td className="px-4 py-2.5" style={{ color: "var(--fg-muted)" }}>
                           {!eligible
                             ? m.membershipType === "Baptized"
-                              ? "Not eligible (baptized roll)"
+                              ? "Baptized roll"
                               : "Already removed"
                             : hasTrack
                               ? "In review"
                               : candidate
-                                ? "Candidate"
+                                ? "Worth a look"
                                 : "Active"}
                         </td>
                       </tr>
@@ -114,8 +144,8 @@ export default function CleanupPage() {
 
             <div>
               {selectedMember ? (
-                <div className="rounded-lg border border-neutral-300 dark:border-neutral-700 p-4">
-                  <h3 className="font-medium mb-3">{selectedMember.name}</h3>
+                <div className="rounded-lg border border-border-hair bg-ivory p-5">
+                  <h2 className="display text-2xl mb-4">{selectedMember.name}</h2>
                   <RemovalTrackEditor
                     member={selectedMember}
                     track={tracks[selectedMember.id]}
@@ -126,28 +156,31 @@ export default function CleanupPage() {
                   />
                 </div>
               ) : (
-                <div className="rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 p-6 text-sm text-neutral-400">
-                  Select a professing member on the left to review their removal
-                  scenario and checklist.
+                <div
+                  className="rounded-lg border border-dashed border-border-strong p-8 text-sm"
+                  style={{ color: "var(--fg-quiet)" }}
+                >
+                  Choose a professing member to record the situation, the contact
+                  attempts, and the charge conference readings.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 border-t border-neutral-200 dark:border-neutral-800 pt-4">
+          <div className="flex flex-wrap gap-3 border-t border-border-hair pt-5">
             <button
               type="button"
-              className="text-sm rounded-md border border-neutral-300 dark:border-neutral-700 px-3 py-1.5"
+              className="btn-secondary text-sm px-4 py-2"
               onClick={() => exportRemovalPacket(members, tracks)}
             >
-              Export removal packet (¶231 paper trail)
+              Export the paper trail
             </button>
             <button
               type="button"
-              className="text-sm rounded-md border border-neutral-300 dark:border-neutral-700 px-3 py-1.5"
+              className="btn-secondary text-sm px-4 py-2"
               onClick={() => exportRemovedNamesList(members)}
             >
-              Export removed-names list (¶228.2.b(10))
+              Export the removed-names list (¶228.2.b(10))
             </button>
           </div>
         </>

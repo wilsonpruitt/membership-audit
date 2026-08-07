@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+/* Wroot Labs — "Fen & Ink". Light only; the page surface is parchment, never white. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fen: #2c3e4a;
+  --fen-mist: #5b6b76;
+  --ink: #1a2128;
+  --reed: #c9a86a;
+  --reed-deep: #a98748;
+
+  --parchment: #f7f3ec;
+  --ivory: #fbf8f1;
+  --slate-100: #e7e2d7;
+  --slate-200: #d6d0c2;
+  --slate-300: #b6b0a2;
+  --slate-600: #54595e;
+
+  --bg: var(--parchment);
+  --bg-raised: var(--ivory);
+  --bg-sunken: #efeae0;
+  --fg: var(--ink);
+  --fg-muted: var(--slate-600);
+  --fg-quiet: #7a7e81;
+  --border: var(--slate-100);
+  --border-strong: var(--slate-200);
+  --focus-ring: rgba(44, 62, 74, 0.35);
+
+  --ok: #5b7a4e;
+  --ok-bg: #eaedd7;
+  --warn: #b07a2b;
+  --warn-bg: #f4e8cf;
+  --danger: #8c3a2e;
+  --danger-bg: #f1d9d2;
+  --info: #3f5c73;
+  --info-bg: #dce4ea;
+
+  --measure-prose: 64ch;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fen: var(--fen);
+  --color-fen-mist: var(--fen-mist);
+  --color-ink: var(--ink);
+  --color-reed: var(--reed);
+  --color-reed-deep: var(--reed-deep);
+  --color-parchment: var(--parchment);
+  --color-ivory: var(--ivory);
+  --color-sunken: var(--bg-sunken);
+  --color-border-hair: var(--slate-100);
+  --color-border-strong: var(--slate-200);
+  --color-muted: var(--slate-600);
+  --color-quiet: var(--fg-quiet);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-eb-garamond);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-family: var(--font-eb-garamond), Garamond, Georgia, serif;
+  font-weight: 500;
+  color: var(--fen);
+  letter-spacing: 0.2px;
+  line-height: 1.08;
+}
+
+.title-italic {
+  font-family: var(--font-eb-garamond), Garamond, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--fen-mist);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--fen-mist);
+}
+
+.prose-body {
+  line-height: 1.6;
+  max-width: var(--measure-prose);
+}
+
+a {
+  color: var(--fen);
+  text-decoration-color: var(--reed);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--reed-deep);
+}
+
+::selection {
+  background: rgba(201, 168, 106, 0.35);
+  color: var(--ink);
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Primary action = reed. Never a dark/fen fill — it reads as disabled. */
+.btn-primary {
+  background: var(--reed);
+  color: var(--ink);
+  border: 1px solid var(--reed);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 120ms cubic-bezier(0.32, 0.72, 0.32, 1);
+}
+.btn-primary:hover {
+  background: var(--reed-deep);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--fen);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  transition: background 120ms cubic-bezier(0.32, 0.72, 0.32, 1);
+}
+.btn-secondary:hover {
+  background: var(--bg-sunken);
+}
+
+/* Reed left-rule marks editorial cards only — a passage, an entry, a citation. */
+.editorial-rule {
+  border-left: 3px solid var(--reed);
 }
