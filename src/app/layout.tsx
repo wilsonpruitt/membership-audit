@@ -14,10 +14,27 @@ const ebGaramond = EB_Garamond({
   style: ["normal", "italic"],
 });
 
+const description =
+  "How to run the annual membership audit the Book of Discipline already requires (¶231): what the roll should contain, which removal path applies to whom, and the correspondence to send. Free, with optional worksheets. Nothing leaves your browser.";
+
 export const metadata: Metadata = {
+  // Absolute URLs for the Open Graph card, which link scrapers require.
+  metadataBase: new URL("https://memberaudit.wrootlabs.com"),
   title: "Membership audit — a free guide and worksheet for United Methodist churches",
-  description:
-    "How to run the annual membership audit the Book of Discipline already requires (¶231): what the roll should contain, which removal path applies to whom, and the correspondence to send. Free, with optional worksheets. Nothing leaves your browser.",
+  description,
+  openGraph: {
+    title: "The membership audit",
+    description,
+    url: "/",
+    siteName: "Membership audit",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The membership audit",
+    description,
+  },
 };
 
 const navLinks = [
